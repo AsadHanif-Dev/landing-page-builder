@@ -14,7 +14,7 @@ export const HeaderComponent: React.FC<HeaderComponentProps> = ({
   isSelected,
   onUpdate,
 }) => {
-  const HeadingTag = `h${component.level}` as keyof JSX.IntrinsicElements;
+  const HeadingTag = `h${component.level}` as 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 
   return (
     <div className="w-full">
