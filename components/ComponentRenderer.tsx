@@ -7,6 +7,8 @@ import { TextComponent } from './blocks/TextBlock';
 import { ImageComponent } from './blocks/ImageBlock';
 import { ButtonComponent } from './blocks/ButtonBlock';
 import { FormComponent } from './blocks/FormBlock';
+import { ColumnsComponent } from './blocks/ColumnsBlock';
+import { ContainerComponent } from './blocks/ContainerBlock';
 
 interface ComponentRendererProps {
   component: PageComponent;
@@ -65,6 +67,22 @@ export const ComponentRenderer: React.FC<ComponentRendererProps> = ({
             onUpdate={onUpdate}
           />
         );
+      case 'columns':
+        return (
+          <ColumnsComponent
+            component={component}
+            isSelected={isSelected}
+            onUpdate={onUpdate}
+          />
+        );
+      case 'container':
+        return (
+          <ContainerComponent
+            component={component}
+            isSelected={isSelected}
+            onUpdate={onUpdate}
+          />
+        );
       default:
         return null;
     }
@@ -79,22 +97,24 @@ export const ComponentRenderer: React.FC<ComponentRendererProps> = ({
     <div
       onClick={handleClick}
       className={`
-        relative group mb-4 p-4 rounded-lg transition-all cursor-pointer
-        ${isSelected ? 'ring-2 ring-blue-500 bg-blue-50' : 'hover:ring-2 hover:ring-gray-300'}
+        relative group transition-all duration-150 cursor-pointer
+        ${isSelected 
+          ? 'component-selected' 
+          : 'hover:outline hover:outline-2 hover:outline-gray-300 hover:outline-offset-2'
+        }
       `}
+      role="button"
+      tabIndex={0}
+      aria-label={`${component.type} component`}
+      aria-selected={isSelected}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onSelect();
+        }
+      }}
     >
       {renderComponent()}
-      {isSelected && (
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onDelete();
-          }}
-          className="absolute top-2 right-2 bg-red-500 text-white p-2 rounded-md hover:bg-red-600 transition-colors text-xs"
-        >
-          Delete
-        </button>
-      )}
     </div>
   );
 };

@@ -67,6 +67,42 @@ export const componentTemplates: ComponentTemplate[] = [
       submitAction: '#',
     } as Partial<PageComponent>,
   },
+  {
+    type: 'columns',
+    label: '2 Columns',
+    icon: 'Columns2',
+    defaultProps: {
+      type: 'columns',
+      columnCount: 2,
+      gap: 'md',
+      distribution: 'equal',
+      children: [],
+    } as Partial<PageComponent>,
+  },
+  {
+    type: 'columns',
+    label: '3 Columns',
+    icon: 'Columns3',
+    defaultProps: {
+      type: 'columns',
+      columnCount: 3,
+      gap: 'md',
+      distribution: 'equal',
+      children: [],
+    } as Partial<PageComponent>,
+  },
+  {
+    type: 'container',
+    label: 'Container',
+    icon: 'Square',
+    defaultProps: {
+      type: 'container',
+      maxWidth: 'lg',
+      padding: 'md',
+      backgroundColor: '#ffffff',
+      children: [],
+    } as Partial<PageComponent>,
+  },
 ];
 
 export const createComponent = (template: ComponentTemplate, order: number): PageComponent => {

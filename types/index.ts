@@ -1,10 +1,29 @@
 // Component Types
-export type ComponentType = 'header' | 'text' | 'image' | 'button' | 'form';
+export type ComponentType = 'header' | 'text' | 'image' | 'button' | 'form' | 'container' | 'columns';
 
 export interface BaseComponent {
   id: string;
   type: ComponentType;
   order: number;
+  parentId?: string; // For nested components
+}
+
+// Container Component - holds columns or other components
+export interface ContainerComponent extends BaseComponent {
+  type: 'container';
+  maxWidth: 'full' | 'lg' | 'md' | 'sm';
+  padding: 'none' | 'sm' | 'md' | 'lg';
+  backgroundColor: string;
+  children: string[]; // IDs of child components
+}
+
+// Columns Component - creates grid layouts
+export interface ColumnsComponent extends BaseComponent {
+  type: 'columns';
+  columnCount: 2 | 3 | 4;
+  gap: 'sm' | 'md' | 'lg';
+  distribution: 'equal' | '60-40' | '40-60' | '33-66' | '66-33';
+  children: string[]; // IDs of child components
 }
 
 export interface HeaderComponent extends BaseComponent {
@@ -62,7 +81,9 @@ export type PageComponent =
   | TextComponent 
   | ImageComponent 
   | ButtonComponent 
-  | FormComponent;
+  | FormComponent
+  | ContainerComponent
+  | ColumnsComponent;
 
 // Page State
 export interface PageState {
