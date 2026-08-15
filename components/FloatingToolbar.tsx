@@ -22,7 +22,9 @@ interface FloatingToolbarProps {
   canMoveUp?: boolean;
   canMoveDown?: boolean;
   isVisible?: boolean;
-  targetRef?: React.RefObject<HTMLElement>;
+  // Includes null: useRef<T>(null) produces RefObject<T | null> under the
+  // React 19 types, so requiring a non-null ref here failed the build.
+  targetRef?: React.RefObject<HTMLElement | null>;
 }
 
 export const FloatingToolbar: React.FC<FloatingToolbarProps> = ({

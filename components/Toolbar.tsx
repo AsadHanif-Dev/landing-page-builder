@@ -22,10 +22,13 @@ interface ToolbarProps {
   onExport: () => void;
   onClear: () => void;
   onSave: () => void;
+  onPreview: () => void;
   canUndo?: boolean;
   canRedo?: boolean;
   onUndo?: () => void;
   onRedo?: () => void;
+  savedAt?: Date | null;
+  componentCount?: number;
 }
 
 export const Toolbar: React.FC<ToolbarProps> = ({
@@ -34,10 +37,13 @@ export const Toolbar: React.FC<ToolbarProps> = ({
   onExport,
   onClear,
   onSave,
+  onPreview,
   canUndo = false,
   canRedo = false,
   onUndo = () => {},
   onRedo = () => {},
+  savedAt = null,
+  componentCount = 0,
 }) => {
   return (
     <header className="h-14 bg-white border-b border-gray-200 flex items-center justify-between px-4 shadow-sm">
@@ -52,7 +58,9 @@ export const Toolbar: React.FC<ToolbarProps> = ({
               Page Builder
             </h1>
             <span className="text-xs text-muted-foreground leading-tight">
-              Untitled Project
+              {savedAt
+                ? `Saved ${savedAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
+                : 'Not saved yet'}
             </span>
           </div>
         </div>
@@ -151,10 +159,12 @@ export const Toolbar: React.FC<ToolbarProps> = ({
 
         <button
           onClick={onClear}
-          className="p-2 text-gray-600 hover:bg-red-50 hover:text-red-600 rounded-lg 
-            transition-all duration-150 focus-visible:ring-2 focus-visible:ring-red-500"
-          title="Clear all components"
-          aria-label="Clear all"
+          disabled={componentCount === 0}
+          className="p-2 text-gray-600 hover:bg-red-50 hover:text-red-600 rounded-lg
+            transition-all duration-150 focus-visible:ring-2 focus-visible:ring-red-500
+            disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+          title="Clear the canvas (Ctrl+Z to undo)"
+          aria-label="Clear the canvas"
         >
           <Trash2 size={16} strokeWidth={2} />
         </button>
@@ -162,11 +172,14 @@ export const Toolbar: React.FC<ToolbarProps> = ({
         <div className="w-px h-6 bg-gray-200 mx-1"></div>
 
         <button
-          className="flex items-center gap-2 px-3 py-1.5 
-            text-gray-700 hover:bg-gray-100 rounded-lg 
+          onClick={onPreview}
+          disabled={componentCount === 0}
+          className="flex items-center gap-2 px-3 py-1.5
+            text-gray-700 hover:bg-gray-100 rounded-lg
             transition-all duration-150 border border-gray-200
-            focus-visible:ring-2 focus-visible:ring-primary"
-          title="Preview"
+            focus-visible:ring-2 focus-visible:ring-primary
+            disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+          title="Preview the exported page in a new tab"
         >
           <Eye size={16} strokeWidth={2} />
           <span className="text-sm font-medium">Preview</span>
@@ -174,11 +187,13 @@ export const Toolbar: React.FC<ToolbarProps> = ({
 
         <button
           onClick={onExport}
-          className="flex items-center gap-2 px-4 py-1.5 
-            bg-primary text-white rounded-lg 
+          disabled={componentCount === 0}
+          className="flex items-center gap-2 px-4 py-1.5
+            bg-primary text-white rounded-lg
             hover:bg-primary-hover transition-all duration-150
             shadow-sm hover:shadow-md
-            focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2
+            disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:shadow-sm"
           title="Export as HTML"
         >
           <Download size={16} strokeWidth={2} />

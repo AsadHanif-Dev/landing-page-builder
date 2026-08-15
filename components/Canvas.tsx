@@ -182,7 +182,8 @@ export const Canvas: React.FC<CanvasProps> = ({
                   No components yet
                 </p>
                 <p className="text-sm text-gray-500">
-                  Drag components from the sidebar to get started
+                  Click any component in the sidebar to add it, or drag it here.
+                  Ctrl+Z brings back what you cleared.
                 </p>
               </div>
               <div className="flex items-center gap-2 mt-2">
